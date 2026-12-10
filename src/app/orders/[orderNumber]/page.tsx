@@ -67,7 +67,7 @@ export default function OrderConfirmationPage() {
                 <CheckCircle2 className="h-4 w-4" />
                 Order Confirmed
               </div>
-              <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-medium">
+              <h1 className="mt-2 font-serif text-2xl sm:text-5xl font-medium break-all sm:break-normal">
                 Захиалга #{order.orderNumber}
               </h1>
               <p className="mt-2 text-xs text-[#F6F0E7]/75">
@@ -221,9 +221,9 @@ export default function OrderConfirmationPage() {
             )}
 
             <dl className="divide-y divide-[#D8BEB3]/60 text-xs">
-              <div className="flex justify-between py-2.5">
-                <dt className="text-[#A18D80]">Баримтын ID / ДДТД</dt>
-                <dd className="font-mono text-[#292321]">{order.ebarimt.ddtd}</dd>
+              <div className="flex justify-between gap-3 py-2.5">
+                <dt className="text-[#A18D80] shrink-0">Баримтын ID / ДДТД</dt>
+                <dd className="font-mono text-[#292321] break-all text-right">{order.ebarimt.ddtd}</dd>
               </div>
               {order.ebarimt.companyRegister && (
                 <div className="flex justify-between py-2.5">
@@ -279,7 +279,28 @@ export default function OrderConfirmationPage() {
             </div>
           </div>
 
-          <div className="mt-6 overflow-x-auto">
+          {/* Mobile Line Items Stack */}
+          <div className="mt-5 space-y-3 sm:hidden">
+            {order.items.map((item) => (
+              <div
+                key={item.productId}
+                className="flex items-start justify-between gap-3 border-b border-[#D8BEB3]/50 pb-3 text-xs"
+              >
+                <div className="min-w-0">
+                  <p className="font-medium text-[#292321]">{item.name}</p>
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-[#A18D80]">
+                    {item.brandName} · {item.quantity} × {formatMnt(item.unitPrice)}
+                  </p>
+                </div>
+                <span className="shrink-0 font-semibold text-[#292321]">
+                  {formatMnt(item.lineTotal)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Line Items Table */}
+          <div className="mt-6 hidden sm:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#D8BEB3] text-[10px] uppercase tracking-[0.2em] text-[#A18D80]">

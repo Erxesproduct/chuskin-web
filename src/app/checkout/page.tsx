@@ -137,13 +137,13 @@ function CheckoutForm() {
 
       <form
         onSubmit={handleSubmit}
-        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-8 sm:py-12 pb-16 sm:px-6 lg:px-8"
       >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Checkout Steps */}
           <div className="lg:col-span-7 space-y-8">
             {/* Step 1: Customer Contact */}
-            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-6 sm:p-7">
+            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-4 sm:p-7">
               <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#C5A46D]">
                 01 · Хүлээн авагчийн мэдээлэл
               </p>
@@ -158,7 +158,7 @@ function CheckoutForm() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Таны бүтэн нэр"
-                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -171,7 +171,7 @@ function CheckoutForm() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="88001122"
-                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -183,14 +183,14 @@ function CheckoutForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                   />
                 </div>
               </div>
             </section>
 
             {/* Step 2: Delivery Zone */}
-            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-6 sm:p-7">
+            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-4 sm:p-7">
               <div className="flex items-center gap-2.5">
                 <Truck className="h-4 w-4 text-[#542B35]" />
                 <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#C5A46D]">
@@ -244,7 +244,7 @@ function CheckoutForm() {
                     <select
                       value={district}
                       onChange={(e) => setDistrict(e.target.value)}
-                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                     >
                       {activeZone.districts.map((d) => (
                         <option key={d} value={d}>
@@ -262,7 +262,7 @@ function CheckoutForm() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Орцны код, хүргэх цагийн хүсэлт..."
-                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -275,7 +275,7 @@ function CheckoutForm() {
                       value={addressLine}
                       onChange={(e) => setAddressLine(e.target.value)}
                       placeholder="Хороо, гудамж, хотхон, байр, орц, давхар, тоот..."
-                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -283,7 +283,7 @@ function CheckoutForm() {
             </section>
 
             {/* Step 3: Payment Method (QPay & Bank) */}
-            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-6 sm:p-7">
+            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-4 sm:p-7">
               <div className="flex items-center gap-2.5">
                 <CreditCard className="h-4 w-4 text-[#542B35]" />
                 <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#C5A46D]">
@@ -339,7 +339,7 @@ function CheckoutForm() {
             </section>
 
             {/* Step 4: eBarimt Receipt */}
-            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-6 sm:p-7">
+            <section className="border border-[#D8BEB3]/80 bg-[#FAF7F2] p-4 sm:p-7">
               <div className="flex items-center gap-2.5">
                 <FileText className="h-4 w-4 text-[#542B35]" />
                 <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#C5A46D]">
@@ -385,7 +385,7 @@ function CheckoutForm() {
                       value={companyRegister}
                       onChange={(e) => setCompanyRegister(e.target.value.replace(/\D/g, ""))}
                       placeholder="1234567"
-                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -397,7 +397,7 @@ function CheckoutForm() {
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
                       placeholder="ХХК нэр"
-                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm focus:border-[#542B35] focus:outline-none"
+                      className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
                     />
                   </div>
                 </div>

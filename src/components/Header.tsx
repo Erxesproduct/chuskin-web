@@ -59,6 +59,16 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Lock background scroll while mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -89,11 +99,11 @@ export function Header() {
     <>
       {/* Quiet Top Editorial Announcement Strip */}
       <div className="bg-[#292321] text-[#F6F0E7] border-b border-[#C5A46D]/25">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] sm:px-6 lg:px-8">
-          <span className="truncate uppercase text-[#DFC79F]">
-            Монголын байгалийн онцлог · Японы гоо сайхны технологи
+        <div className="mx-auto flex max-w-7xl items-center justify-center md:justify-between px-4 py-2 text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] sm:px-6 lg:px-8">
+          <span className="truncate uppercase text-[#DFC79F] text-center md:text-left">
+            Монголын байгалийн онцлог · Японы технологи
           </span>
-          <div className="hidden md:flex items-center gap-5 text-[#F6F0E7]/80">
+          <div className="hidden md:flex items-center gap-5 text-[#F6F0E7]/80 shrink-0">
             <Link href="/delivery" className="hover:text-[#C5A46D] transition-colors">
               BOOKLO хүргэлт · 6,000₮ (24–72 цаг)
             </Link>
@@ -114,29 +124,37 @@ export function Header() {
             : "bg-[#F6F0E7] border-b border-[#D8BEB3]/60"
         }`}
       >
-        <div className="mx-auto flex h-18 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Mobile Menu Trigger */}
-          <div className="flex items-center lg:hidden">
+        <div className="mx-auto grid h-16 sm:h-20 max-w-7xl grid-cols-[1fr_auto_1fr] lg:flex items-center justify-between px-3 sm:px-6 lg:px-8">
+          {/* Mobile Left Controls (Balanced 2 icons so CHUNIQ sits dead-center) */}
+          <div className="flex items-center gap-0.5 lg:hidden">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Цэс нээх"
               className="flex h-10 w-10 items-center justify-center text-[#292321] hover:text-[#542B35]"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" strokeWidth={1.7} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Хайлт"
+              className="flex h-10 w-10 items-center justify-center text-[#292321] hover:text-[#542B35]"
+            >
+              <Search className="h-[18px] w-[18px]" strokeWidth={1.7} />
             </button>
           </div>
 
           {/* CHUNIQ Wordmark */}
           <Link
             href="/"
-            className="flex flex-col items-center lg:items-start group"
+            className="flex flex-col items-center lg:items-start group justify-self-center"
             aria-label="CHUNIQ Нүүр хуудас"
           >
-            <span className="font-serif text-2xl sm:text-[28px] font-semibold tracking-[0.26em] text-[#292321] transition-colors group-hover:text-[#542B35]">
+            <span className="font-serif text-[22px] sm:text-[28px] font-semibold tracking-[0.24em] sm:tracking-[0.26em] text-[#292321] transition-colors group-hover:text-[#542B35] pl-[0.24em] lg:pl-0">
               CHUNIQ
             </span>
-            <span className="hidden sm:block text-[8.5px] uppercase tracking-[0.34em] text-[#A18D80] -mt-0.5">
+            <span className="text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.28em] sm:tracking-[0.34em] text-[#A18D80] -mt-0.5">
               The Art of Skincare
             </span>
           </Link>
@@ -178,13 +196,13 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right Action Icons */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          {/* Right Action Icons (Balanced 2 icons on mobile, 4 on desktop) */}
+          <div className="flex items-center justify-end gap-0.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-label="Хайлт"
-              className="flex h-10 w-10 items-center justify-center text-[#292321] transition-colors hover:text-[#542B35]"
+              className="hidden lg:flex h-10 w-10 items-center justify-center text-[#292321] transition-colors hover:text-[#542B35]"
             >
               <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
             </button>
@@ -192,7 +210,7 @@ export function Header() {
             <Link
               href="/account"
               aria-label="Хэрэглэгчийн бүртгэл"
-              className="hidden sm:flex h-10 w-10 items-center justify-center text-[#292321] transition-colors hover:text-[#542B35]"
+              className="hidden lg:flex h-10 w-10 items-center justify-center text-[#292321] transition-colors hover:text-[#542B35]"
             >
               <User className="h-[18px] w-[18px]" strokeWidth={1.6} />
             </Link>
@@ -353,31 +371,31 @@ export function Header() {
           </div>
         )}
 
-        {/* Instant Search Drawer Bar */}
+        {/* Instant Search Drawer Bar (16px font on mobile prevents iOS Safari auto-zoom) */}
         {searchOpen && (
-          <div className="border-t border-[#C5A46D]/40 bg-[#FAF7F2] shadow-xl">
-            <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+          <div className="border-t border-[#C5A46D]/40 bg-[#FAF7F2] shadow-xl max-h-[75dvh] overflow-y-auto">
+            <div className="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-6">
               <div className="flex items-center gap-3 border-b border-[#292321]/30 pb-3">
-                <Search className="h-4 w-4 text-[#A18D80]" />
+                <Search className="h-4 w-4 shrink-0 text-[#A18D80]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Бүтээгдэхүүн, брэнд, найрлага хайх (жишээ нь: CHUNIQ, Serum, Cream, Mask)..."
+                  placeholder="Бүтээгдэхүүн, брэнд, найрлага хайх..."
                   autoFocus
-                  className="w-full bg-transparent text-sm text-[#292321] placeholder:text-[#A18D80] focus:outline-none"
+                  className="w-full bg-transparent text-base sm:text-sm text-[#292321] placeholder:text-[#A18D80] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Хайлт хаах"
-                  className="p-1 text-[#A18D80] hover:text-[#292321]"
+                  className="p-1.5 text-[#A18D80] hover:text-[#292321]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-4">
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[#A18D80]">
                   {searchQuery.trim()
                     ? `Хайлтын илэрц (${searchResults.length})`
@@ -388,13 +406,13 @@ export function Header() {
                     &ldquo;{searchQuery}&rdquo; хайлтаар илэрц олдсонгүй.
                   </p>
                 ) : (
-                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {searchResults.map((p) => (
                       <Link
                         key={p.id}
                         href={`/products/${p.slug}`}
                         onClick={() => setSearchOpen(false)}
-                        className="flex items-center gap-3.5 border border-[#D8BEB3]/50 bg-[#F6F0E7] p-2.5 transition-colors hover:border-[#C5A46D]"
+                        className="flex items-center gap-3 border border-[#D8BEB3]/50 bg-[#F6F0E7] p-2.5 transition-colors hover:border-[#C5A46D]"
                       >
                         <div className="h-14 w-14 shrink-0 overflow-hidden bg-[#EFE7DC]">
                           {p.images[0] && (
@@ -445,10 +463,10 @@ export function Header() {
           onClick={() => setMobileOpen(false)}
         >
           <div
-            className="flex h-full w-[86%] max-w-sm flex-col bg-[#F6F0E7] border-r border-[#C5A46D]/40"
+            className="flex h-[100dvh] w-[88%] max-w-sm flex-col bg-[#F6F0E7] border-r border-[#C5A46D]/40 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#D8BEB3]/70 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[#D8BEB3]/70 px-5 py-4">
               <div>
                 <p className="font-serif text-2xl font-semibold tracking-[0.24em] text-[#292321]">
                   CHUNIQ
@@ -461,30 +479,77 @@ export function Header() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Цэс хаах"
-                className="flex h-9 w-9 items-center justify-center border border-[#D8BEB3] text-[#292321]"
+                className="flex h-10 w-10 items-center justify-center border border-[#D8BEB3] text-[#292321]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 py-6">
-              <nav className="space-y-1">
-                {NAV_LINKS.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-baseline justify-between border-b border-[#D8BEB3]/50 py-3.5"
-                  >
-                    <span className="font-serif text-xl tracking-[0.08em] text-[#292321]">
-                      {item.label}
-                    </span>
-                    <span className="text-xs text-[#A18D80]">{item.labelMn}</span>
-                  </Link>
-                ))}
+            <div className="flex-1 overflow-y-auto px-5 py-5">
+              {/* Quick Account & Orders Bar */}
+              <div className="grid grid-cols-2 gap-2.5 pb-5 border-b border-[#D8BEB3]/60">
+                <Link
+                  href="/account"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-2 border border-[#D8BEB3] bg-[#FAF7F2] py-2.5 text-xs font-medium text-[#292321]"
+                >
+                  <User className="h-3.5 w-3.5 text-[#542B35]" />
+                  Миний бүртгэл
+                </Link>
+                <Link
+                  href="/orders"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-2 border border-[#D8BEB3] bg-[#FAF7F2] py-2.5 text-xs font-medium text-[#292321]"
+                >
+                  <ShoppingBag className="h-3.5 w-3.5 text-[#542B35]" />
+                  Захиалгууд
+                </Link>
+              </div>
+
+              <nav className="mt-3 space-y-0.5">
+                {NAV_LINKS.map((item) => {
+                  const isActive =
+                    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-baseline justify-between border-b border-[#D8BEB3]/50 py-3.5 ${
+                        isActive ? "text-[#542B35]" : "text-[#292321]"
+                      }`}
+                    >
+                      <span className="font-serif text-xl tracking-[0.08em]">
+                        {item.label}
+                      </span>
+                      <span className="text-xs text-[#A18D80]">{item.labelMn}</span>
+                    </Link>
+                  );
+                })}
               </nav>
 
-              <div className="mt-7">
+              {/* Official Brands */}
+              <div className="mt-6">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C5A46D]">
+                  Брэндүүд
+                </p>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {brands.map((brand) => (
+                    <Link
+                      key={brand.key}
+                      href={`/shop?brand=${brand.key}`}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-between border border-[#D8BEB3] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#292321]"
+                    >
+                      <span className="uppercase tracking-[0.12em]">{brand.name}</span>
+                      <span className="text-[10px] text-[#A18D80]">{brand.productCount}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Categories */}
+              <div className="mt-6">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C5A46D]">
                   Ангилал
                 </p>
@@ -502,34 +567,22 @@ export function Header() {
                 </div>
               </div>
 
-              <div className="mt-8 space-y-2.5 border-t border-[#D8BEB3]/70 pt-6 text-xs">
-                <Link
-                  href="/account"
-                  onClick={() => setMobileOpen(false)}
-                  className="block py-1.5 text-[#292321] hover:text-[#542B35]"
-                >
-                  Хэрэглэгчийн бүртгэл
-                </Link>
-                <Link
-                  href="/orders"
-                  onClick={() => setMobileOpen(false)}
-                  className="block py-1.5 text-[#292321] hover:text-[#542B35]"
-                >
-                  Захиалга шалгах
-                </Link>
+              <div className="mt-6 border-t border-[#D8BEB3]/60 pt-4 text-xs">
                 <Link
                   href="/delivery"
                   onClick={() => setMobileOpen(false)}
-                  className="block py-1.5 text-[#292321] hover:text-[#542B35]"
+                  className="block py-2 text-[#542B35] font-medium"
                 >
-                  Хүргэлт, төлбөр ба түгээмэл асуулт
+                  Хүргэлт (BOOKLO 6,000₮), төлбөр & FAQ →
                 </Link>
               </div>
             </div>
 
-            <div className="bg-[#292321] px-6 py-4 text-[11px] text-[#F6F0E7]/80">
+            <div className="bg-[#292321] px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-[11px] text-[#F6F0E7]/85">
               <p className="text-[#C5A46D] uppercase tracking-[0.2em]">Холбоо барих</p>
-              <p className="mt-1">Утас: 88055670 · ceo@chuskin.mn</p>
+              <p className="mt-1">
+                Утас: <a href="tel:88055670" className="underline">88055670</a> · ceo@chuskin.mn
+              </p>
             </div>
           </div>
         </div>

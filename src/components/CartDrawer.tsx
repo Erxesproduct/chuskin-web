@@ -19,11 +19,16 @@ export function CartDrawer() {
 
   useEffect(() => {
     if (!cartDrawerOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setCartDrawerOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [cartDrawerOpen, setCartDrawerOpen]);
 
   if (!cartDrawerOpen) return null;
@@ -37,7 +42,7 @@ export function CartDrawer() {
       onClick={() => setCartDrawerOpen(false)}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col bg-[#F6F0E7] shadow-2xl border-l border-[#C5A46D]/40"
+        className="flex h-[100dvh] w-full max-w-md flex-col bg-[#F6F0E7] shadow-2xl border-l border-[#C5A46D]/40"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -164,7 +169,7 @@ export function CartDrawer() {
 
         {/* Footer */}
         {cart.length > 0 && (
-          <div className="border-t border-[#D8BEB3]/70 bg-[#FAF7F2] px-6 py-5 space-y-4">
+          <div className="border-t border-[#D8BEB3]/70 bg-[#FAF7F2] px-5 sm:px-6 py-4 sm:py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4">
             <div className="space-y-1.5 text-sm">
               <div className="flex items-center justify-between text-[#292321]/75">
                 <span>Бүтээгдэхүүний дүн</span>

@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { QuickViewModal } from "@/components/QuickViewModal";
 import { ToastBanner } from "@/components/ToastBanner";
 import { StoreProvider } from "@/lib/store-context";
@@ -22,6 +23,13 @@ const manrope = Manrope({
   variable: "--font-manrope",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#292321",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -47,11 +55,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="mn" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#F6F0E7] text-[#292321] antialiased">
+      <body className="min-h-[100dvh] flex flex-col bg-[#F6F0E7] text-[#292321] antialiased">
         <StoreProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <MobileBottomNav />
           <CartDrawer />
           <QuickViewModal />
           <ToastBanner />

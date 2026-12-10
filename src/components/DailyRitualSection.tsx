@@ -69,18 +69,18 @@ export function DailyRitualSection() {
   }, 0);
 
   return (
-    <section className="bg-[#FAF7F2] py-20 sm:py-28 border-y border-[#D8BEB3]/60">
+    <section className="bg-[#FAF7F2] py-14 sm:py-24 lg:py-28 border-y border-[#D8BEB3]/60">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#C5A46D]">
+            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C5A46D]">
               Step-by-Step Philosophy
             </p>
-            <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-medium tracking-tight text-[#292321]">
+            <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-medium tracking-tight text-[#292321]">
               YOUR DAILY SKINCARE RITUAL
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#292321]/75">
+            <p className="mt-2.5 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#292321]/75">
               CHUNIQ-ийн албан ёсны бүтээгдэхүүнүүдийн хэрэглэх дараалал. Арьсны онцлог хүн бүрд
               харилцан адилгүй тул эмзэг арьстай бол бүтээгдэхүүнийг бага хэмжээгээр туршин дасгаж
               хэрэглэхийг зөвлөдөг.
@@ -90,15 +90,15 @@ export function DailyRitualSection() {
           <button
             type="button"
             onClick={() => addMultipleToCart(signatureRitualIds)}
-            className="inline-flex items-center justify-center gap-2.5 border border-[#542B35] bg-[#542B35] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#F6F0E7] transition-colors hover:bg-[#292321] hover:border-[#292321] shrink-0"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#542B35] bg-[#542B35] px-5 sm:px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#F6F0E7] transition-colors hover:bg-[#292321] hover:border-[#292321] shrink-0"
           >
-            <ShoppingBag className="h-3.5 w-3.5 text-[#C5A46D]" />
-            4 шатны багц нэмэх · {formatMnt(ritualTotal)}
+            <ShoppingBag className="h-3.5 w-3.5 text-[#C5A46D] shrink-0" />
+            <span>4 шатны багц · {formatMnt(ritualTotal)}</span>
           </button>
         </div>
 
         {/* Interactive 4-Step Tabs */}
-        <div className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
           {RITUAL_STEPS.map((step, index) => {
             const isActive = index === activeIndex;
             return (
@@ -106,7 +106,7 @@ export function DailyRitualSection() {
                 key={step.number}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`group text-left p-5 sm:p-6 border transition-all duration-300 ${
+                className={`group text-left p-3.5 sm:p-6 border transition-all duration-300 ${
                   isActive
                     ? "border-[#542B35] bg-[#542B35] text-[#F6F0E7]"
                     : "border-[#D8BEB3]/80 bg-[#F6F0E7] text-[#292321] hover:border-[#C5A46D]"
@@ -114,23 +114,23 @@ export function DailyRitualSection() {
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`font-serif text-2xl sm:text-3xl ${
+                    className={`font-serif text-xl sm:text-3xl ${
                       isActive ? "text-[#C5A46D]" : "text-[#A18D80]"
                     }`}
                   >
                     {step.number}
                   </span>
                   <span
-                    className={`h-px w-8 transition-all ${
+                    className={`h-px w-6 sm:w-8 transition-all ${
                       isActive ? "bg-[#C5A46D]" : "bg-[#D8BEB3] group-hover:bg-[#C5A46D]"
                     }`}
                   />
                 </div>
-                <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.24em]">
+                <p className="mt-2.5 sm:mt-4 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.24em]">
                   {step.stepEn}
                 </p>
                 <p
-                  className={`mt-1 text-xs ${
+                  className={`mt-0.5 sm:mt-1 text-[11px] sm:text-xs ${
                     isActive ? "text-[#F6F0E7]/80" : "text-[#A18D80]"
                   }`}
                 >
@@ -142,10 +142,10 @@ export function DailyRitualSection() {
         </div>
 
         {/* Active Step Showcase */}
-        <div className="mt-8 border border-[#D8BEB3]/70 bg-[#F6F0E7] p-6 sm:p-10">
-          <div className="flex flex-col gap-3 border-b border-[#D8BEB3]/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-5 sm:mt-8 border border-[#D8BEB3]/70 bg-[#F6F0E7] p-4 sm:p-10">
+          <div className="flex flex-col gap-2.5 border-b border-[#D8BEB3]/60 pb-5 sm:pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#C5A46D]">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#C5A46D]">
                 {activeStep.number} — {activeStep.stepEn}
               </p>
               <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-[#292321]">
@@ -158,18 +158,18 @@ export function DailyRitualSection() {
           </div>
 
           <div
-            className={`mt-8 grid grid-cols-1 gap-8 ${
+            className={`mt-6 sm:mt-8 grid grid-cols-1 gap-5 sm:gap-8 ${
               stepProducts.length > 1 ? "lg:grid-cols-2" : "lg:grid-cols-1"
             }`}
           >
             {stepProducts.map((product) => (
               <div
                 key={product.id}
-                className="grid grid-cols-1 gap-6 sm:grid-cols-12 items-center bg-[#FAF7F2] border border-[#D8BEB3]/60 p-5 sm:p-6"
+                className="grid grid-cols-1 gap-5 sm:grid-cols-12 items-center bg-[#FAF7F2] border border-[#D8BEB3]/60 p-4 sm:p-6"
               >
                 <Link
                   href={`/products/${product.slug}`}
-                  className="sm:col-span-5 aspect-square overflow-hidden bg-[#EFE7DC]"
+                  className="sm:col-span-5 aspect-[4/3.6] sm:aspect-square overflow-hidden bg-[#EFE7DC]"
                 >
                   {product.images[0] && (
                     <img
@@ -180,27 +180,27 @@ export function DailyRitualSection() {
                   )}
                 </Link>
 
-                <div className="sm:col-span-7 flex flex-col justify-between space-y-4">
+                <div className="sm:col-span-7 flex flex-col justify-between space-y-3.5 sm:space-y-4">
                   <div>
-                    <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#A18D80]">
+                    <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#A18D80]">
                       <span>{product.brandName}</span>
                       {product.size && <span>{product.size}</span>}
                     </div>
                     <Link href={`/products/${product.slug}`}>
-                      <h4 className="mt-1.5 font-serif text-2xl font-medium text-[#292321] hover:text-[#542B35]">
+                      <h4 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-[#292321] hover:text-[#542B35]">
                         {product.name}
                       </h4>
                     </Link>
-                    <p className="mt-2 text-base font-semibold text-[#542B35]">
+                    <p className="mt-1.5 text-base font-semibold text-[#542B35]">
                       {formatMnt(getEffectivePrice(product))}
                     </p>
-                    <p className="mt-3 text-xs leading-relaxed text-[#292321]/75">
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#292321]/75">
                       {product.shortDescription}
                     </p>
 
                     {product.usageInstructions && (
-                      <div className="mt-4 border-l-2 border-[#C5A46D] pl-3.5">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#542B35]">
+                      <div className="mt-3.5 border-l-2 border-[#C5A46D] pl-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#542B35]">
                           Албан ёсны хэрэглэх заавар
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-[#292321]/80 whitespace-pre-line">
@@ -210,21 +210,21 @@ export function DailyRitualSection() {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 pt-1">
                     <button
                       type="button"
                       onClick={() => addToCart(product.id, 1, true)}
-                      className="inline-flex items-center gap-2 bg-[#292321] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#F6F0E7] transition-colors hover:bg-[#542B35]"
+                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#292321] px-3 sm:px-5 py-3 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#F6F0E7] transition-colors hover:bg-[#542B35]"
                     >
-                      <ShoppingBag className="h-3.5 w-3.5 text-[#C5A46D]" />
-                      Сагсанд нэмэх
+                      <ShoppingBag className="h-3.5 w-3.5 text-[#C5A46D] shrink-0" />
+                      <span>Сагсанд</span>
                     </button>
                     <Link
                       href={`/products/${product.slug}`}
-                      className="inline-flex items-center gap-1.5 border border-[#D8BEB3] px-4 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#292321] transition-colors hover:border-[#542B35] hover:text-[#542B35]"
+                      className="inline-flex items-center justify-center gap-1.5 border border-[#D8BEB3] px-3 sm:px-4 py-3 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#292321] transition-colors hover:border-[#542B35] hover:text-[#542B35]"
                     >
-                      Дэлгэрэнгүй
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <span>Дэлгэрэнгүй</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                     </Link>
                   </div>
                 </div>

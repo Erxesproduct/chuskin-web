@@ -43,14 +43,14 @@ function QuickViewDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#292321]/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#292321]/70 p-0 sm:p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={product.name}
       onClick={onClose}
     >
       <div
-        className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-[#F6F0E7] border border-[#C5A46D]/50 shadow-2xl md:grid-cols-2"
+        className="relative grid max-h-[90dvh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-[#F6F0E7] border-t sm:border border-[#C5A46D]/50 shadow-2xl md:grid-cols-2 pb-[env(safe-area-inset-bottom)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button

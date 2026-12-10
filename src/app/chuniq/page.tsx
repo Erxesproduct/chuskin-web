@@ -67,7 +67,7 @@ export default function ChuniqBrandPage() {
           <p className="text-xs text-[#A18D80]">Албан ёсны chuskin.mn үнэ ба зураг</p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-7 lg:grid-cols-3">
           {chuniqProducts.map((product) => (
             <ProductCard key={product.id} product={product} variant="editorial" />
           ))}

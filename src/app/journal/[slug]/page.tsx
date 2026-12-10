@@ -97,7 +97,7 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
             <h2 className="mt-2 font-serif text-3xl font-medium text-[#292321]">
               Нийтлэлд дурдсан бүтээгдэхүүнүүд
             </h2>
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {relatedProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

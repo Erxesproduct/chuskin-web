@@ -62,7 +62,7 @@ export default function OrdersPage() {
                 value={lookupCode}
                 onChange={(e) => setLookupCode(e.target.value)}
                 placeholder="Жишээ нь: CHU-20261210-1234"
-                className="w-full border border-[#D8BEB3] bg-[#F6F0E7] py-3 pl-10 pr-4 text-sm focus:border-[#542B35] focus:outline-none"
+                className="w-full border border-[#D8BEB3] bg-[#F6F0E7] py-3 pl-10 pr-4 text-base sm:text-sm focus:border-[#542B35] focus:outline-none"
               />
             </div>
             <button

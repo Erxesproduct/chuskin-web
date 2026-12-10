@@ -94,7 +94,7 @@ function AccountPageInner() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Таны бүтэн нэр"
-                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -107,7 +107,7 @@ function AccountPageInner() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="88001122"
-                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
                   />
                 </div>
               </div>
@@ -122,7 +122,7 @@ function AccountPageInner() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -133,7 +133,7 @@ function AccountPageInner() {
                     type="text"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
                   />
                 </div>
               </div>
@@ -147,7 +147,7 @@ function AccountPageInner() {
                   value={addressLine}
                   onChange={(e) => setAddressLine(e.target.value)}
                   placeholder="Хороо, байр, орц, давхар, тоот..."
-                  className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#D8BEB3] bg-[#F6F0E7] px-3.5 py-2.5 text-base sm:text-sm text-[#292321] focus:border-[#542B35] focus:outline-none"
                 />
               </div>
 

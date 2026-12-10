@@ -29,15 +29,23 @@ html {
   scroll-behavior: smooth;
   background-color: var(--chuniq-ivory);
   color: var(--chuniq-espresso);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: var(--chuniq-ivory);
   color: var(--chuniq-espresso);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
 }
 
 h1, h2, h3, .font-editorial {
@@ -49,22 +57,39 @@ h1, h2, h3, .font-editorial {
   color: #F6F0E7;
 }
 
-/* Subtle luxury scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Hide scrollbars cleanly for horizontal mobile carousels and filter pills */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #F6F0E7;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #C5A46D;
+/* Subtle luxury scrollbar for desktop */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F6F0E7;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C5A46D;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #542B35;
+  }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #542B35;
+/* Safe-area bottom padding helper for mobile sticky bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 /* Editorial gold hairline helper */
